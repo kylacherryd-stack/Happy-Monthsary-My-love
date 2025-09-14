@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Monthsary My Love</title>
+  <meta name="description" content="A small monthsary surprise site" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:'Times New Roman', Times, serif;min-height:100vh;position:relative;color:#222;}
+    body::before{
+      content:"";
+      position:absolute;inset:0;
+      background:url('photo_2025-09-11_21-31-58.jpg') center/cover no-repeat;
+      opacity:0.12;z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:absolute;inset:0;
+      background:url('photo_2025-09-14_21-17-46.jpg') center/cover no-repeat;
+      opacity:0.08;z-index:-1;
+    }
+    .wrap{max-width:980px;margin:28px auto;padding:20px;background:rgba(255,255,255,0.92);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+
+    .topTitle{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .topTitle h1{font-size:20px;margin:0;color:#b5173a}
+
+    .lock{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;min-height:300px}
+    .lock h2{font-size:26px;margin-bottom:12px}
+    .lock p{margin-bottom:18px;color:#6b4354}
+    .codeBox{display:flex;gap:8px}
+    .codeBox input{padding:10px 12px;font-size:16px;border:2px solid #f2cbd8;border-radius:8px;outline:none}
+    .codeBox button{padding:10px 14px;border-radius:8px;border:none;background:#d94a6a;color:white;font-weight:700;cursor:pointer}
+    .codeBox input:focus{border-color:#c44}
+    .shake{animation:shake .42s}
+    @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+
+    .welcome{display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px 16px}
+    .welcome h1{font-size:36px;color:#b5173a;letter-spacing:0.6px;margin-bottom:8px}
+    .heartsLayer{position:relative;pointer-events:none;width:100%;height:220px;overflow:hidden}
+    .floating-heart{position:absolute;width:14px;height:14px;font-size:14px;opacity:0;transform:translateY(-20px) scale(0.8);animation:fall 2.6s linear forwards}
+    @keyframes fall{0%{opacity:1;transform:translateY(-10px) scale(0.8)}80%{opacity:1}100%{opacity:0;transform:translateY(220px) scale(1.1)}}
+
+    .main{display:flex;gap:18px;margin-top:18px}
+    .left{flex:1}
+    .card{padding:16px;border-radius:10px;background:rgba(255,255,255,0.96);box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    .icons{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+    .iconBtn{cursor:pointer;padding:10px 14px;border-radius:10px;border:1px solid #f3cbd3;background:#fff;min-width:110px;text-align:center}
+    .iconBtn:hover{transform:translateY(-4px)}
+
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+    .modal{width:100%;max-width:760px;background:white;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,0.35);}
+    .modal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .closeBtn{background:#eee;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    .galleryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .galleryGrid img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    @media (max-width:820px){.main{flex-direction:column}.galleryGrid{grid-template-columns:repeat(2,1fr)}}
+
+    .muted{color:#7b6b75;font-size:13px}
+    .center{text-align:center}
+    .btnPrimary{background:#d94a6a;color:#fff;border:none;padding:10px 12px;border-radius:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topTitle"><h1>Happy Monthsary My Love</h1></div>
+
+    <div id="lockScreen" class="lock card">
+      <h2>Secret for my love</h2>
+      <p class="center muted">Enter the secret code to open your surprise ✨</p>
+      <div class="codeBox">
+        <input id="codeInput" placeholder="Enter secret code" aria-label="secret code">
+        <button id="unlockBtn">Open</button>
+      </div>
+      <p id="hint" class="muted center" style="margin-top:12px">(Tip: If you want to change the code, open the HTML file and edit the <strong>SECRET_CODE</strong> variable)</p>
+    </div>
+
+    <div id="welcomeScreen" class="welcome card">
+      <h1 id="welcomeText">Welcome, my love</h1>
+      <div class="heartsLayer" id="heartsLayer"></div>
+      <p class="muted center" style="margin-top:12px">A small surprise just for you...</p>
+    </div>
+
+    <div id="letterArea" style="display:none">
+      <div class="main">
+        <div class="left">
+          <section class="card">
+            <div class="icons">
+              <div class="iconBtn" id="openLetter">💌 Love Letter</div>
+              <div class="iconBtn" id="openMusic">🎵 Music Notes</div>
+              <div class="iconBtn" id="openGallery">📸 Gallery</div>
+            </div>
+
+            <article id="letterContent">
+              <h2 class="center">To my Lalove</h2>
+              <p class="muted center">(Made with love — click any icon above to continue the journey)</p>
+              <p style="margin-top:12px;line-height:1.45">Happy 4th Monthsary, Love 💖<br><br>
+              Grabe, 4 months na ta Love. Ang bilis ng panahon pero everyday with you feels special. Thank you kasi lagi kang nandyan—sa good days and even sa tough ones. Sobrang saya ko na ikaw yung kasama ko sa journey na ‘to.<br><br>
+              I may not always have the right words, pero sana maramdaman mo kung gaano kita kamahal at kaimportante sa’kin. Cheers to more months and years with you, my love. 🥂❤️<br><br>
+              – <strong>Yours always</strong><br><br>
+              P.S. open your Gmail babi hehe</p>
+            </article>
+          </section>
+        </div>
+        <aside style="width:320px">
+          <section class="card center">
+            <h3>Quick Menu</h3>
+            <p class="muted">You can open the Love Letter first, then the Music, then the Gallery — each opens as a step.</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <div id="modalOverlay" class="overlay">
+      <div class="modal" role="dialog" aria-modal="true">
+        <header>
+          <div id="modalTitle">Title</div>
+          <button class="closeBtn" id="closeModal">Close</button>
+        </header>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_CODE = "05152025";
+    const MUSIC_URL = "";
+    const GALLERY = [
+      '1755939937423.jpg',
+      'photo_2025-09-11_21-31-58.jpg',
+      'photo_2025-09-14_21-17-46.jpg',
+      'photo_2025-09-14_21-17-47.jpg',
+      'photo_2025-09-14_21-17-49.jpg',
+      'photo_2025-09-14_21-17-51.jpg',
+      'photo_2025-09-14_21-17-53.jpg',
+      'photo_2025-09-14_21-17-55.jpg',
+      'photo_2025-09-14_21-17-57.jpg',
+      'file-P9EE1Cw8Mc37x1Pf39J5DM.jpg'
+    ];
+
+    const lock = document.getElementById('lockScreen');
+    const input = document.getElementById('codeInput');
+    const btn = document.getElementById('unlockBtn');
+    const welcome = document.getElementById('welcomeScreen');
+    const heartsLayer = document.getElementById('heartsLayer');
+    const letterArea = document.getElementById('letterArea');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModal = document.getElementById('closeModal');
+
+    function tryUnlock(){
+      const val = input.value.trim();
+      if(!val) return shake(input);
+      if(val.toLowerCase() === SECRET_CODE.toLowerCase()){
+        lock.style.display = 'none';
+        showWelcomeAndProceed();
+      } else {
+        shake(input);
+      }
+    }
+
+    btn.addEventListener('click', tryUnlock);
+    input.addEventListener('keydown', function(e){ if(e.key === 'Enter') tryUnlock(); });
+
+    function shake(el){ el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),420); }
+
+    function showWelcomeAndProceed(){
+      welcome.style.display = 'flex';
+      spawnHearts(36);
+      setTimeout(()=>{
+        welcome.style.transition = 'opacity .6s';
+        welcome.style.opacity = '0';
+        setTimeout(()=>{ welcome.style.display='none'; welcome.style.opacity='1'; letterArea.style.display='block'; },650);
+      },3100);
+    }
+
+    function spawnHearts(n){
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.style.left = (5 + Math.random()*90) + '%';
+        el.style.animationDelay = (Math.random()*0.6) + 's';
+        el.textContent = '❤️';
+        const s = 10 + Math.random()*10;
+        el.style.width = s + 'px'; el.style.height = s + 'px'; el.style.fontSize = (s-2) + 'px';
+        heartsLayer.appendChild(el);
+        setTimeout(()=>el.remove(),3400);
+      }
+    }
+
+    function openModal(title, contentHtml){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = contentHtml;
+      modalOverlay.style.display = 'flex';
+    }
+    closeModal.addEventListener('click', ()=> modalOverlay.style.display='none');
+    modalOverlay.addEventListener('click', function(e){ if(e.target === modalOverlay) modalOverlay.style.display='none'; });
+
+    document.getElementById('openLetter').addEventListener('click', ()=>{
+      openModal('Love Letter', `<div style="line-height:1.55;padding:6px">` + document.getElementById('letterContent').innerHTML + `</div><div style="text-align:right;margin-top:12px"><button class=\"closeBtn\" id=\"nextToMusic\">Next: Music</button></div>`);
+      setTimeout(()=>{ const btnNext = document.getElementById('nextToMusic'); if(btnNext) btnNext.onclick = ()=>{ modalOverlay.style.display='none'; document.getElementById('openMusic').click(); }; },120);
+    });
+
+    document.getElementById('openMusic').addEventListener('click', ()=>{
+      const musicHtml = `
+        <div style=\"padding:6px\">
+          <p class='muted'>Choose a song that reminds me of you 💖</p>
+          <div style=\"margin-top:8px;text-align:center\">
+            <iframe width=\"100%\" height=\"170\" src=\"https://www.youtube.com/embed?listType=search&list=Paninindigan+Kita+Ben%26Ben\" title=\"Paninindigan Kita - Ben&Ben\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>
+          </div>
+          <p class='muted' style='margin-top:10px'>Backup songs:</p>
+          <div style=\"margin-top:6px;text-align:center\">
+            <iframe width=\"100%\" height=\"140\" src=\"https://www.youtube.com/embed?listType=search&list=Tahanan+Adie+Janine+Berdin\" title=\"Tahanan - Adie & Janine Berdin\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>
+          </div>
+          <div style=\"margin-top:6px;text-align:center\">
+            <iframe width=\"100%\" height=\"140\" src=\"https://www.youtube.com/embed?listType=search&list=Ikaw+Yeng+Constantino\" title=\"Ikaw - Yeng Constantino\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>
+          </div>
+          <div style='text-align:right;margin-top:12px'><button class='closeBtn' id='nextToGallery'>Next: Gallery</button></div>
+        </div>`;
+      openModal('Music Notes', musicHtml);
+      setTimeout(()=>{ const btn = document.getElementById('nextToGallery'); if(btn) btn.onclick = ()=>{ modalOverlay.style.display='none'; document.getElementById('openGallery').click(); } },120);
+    });
+
+    document.getElementById('openGallery').addEventListener('click', ()=>{
+      let g = '<div class="galleryGrid">';
+      for(const src of GALLERY){ g += `<img src="${src}" alt="photo" onclick="window.open('${src}','_blank')">`; }
+      g += '</div><div style="text-align:right;margin-top:12px"><button class="closeBtn">Close</button></div>';
+      openModal('Gallery', g);
+    });
+
+    for(const u of GALLERY){ const i=new Image(); i.src=u; }
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ modalOverlay.style.display='none'; } });
+    window.addEventListener('load', ()=>{ input.focus(); });
+  </script>
+</body>
+</html>
